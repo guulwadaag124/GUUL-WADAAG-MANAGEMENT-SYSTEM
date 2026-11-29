@@ -137,17 +137,33 @@ footer{background:var(--forest);color:#d5e4dc;padding:30px max(5vw,22px);display
  const byId=id=>document.getElementById(id);
  const open=()=>{const m=byId('loginModal');if(m)m.classList.add('open')};
  const close=()=>{const m=byId('loginModal');if(m)m.classList.remove('open')};
+ const publicText={
+ so:{brandtag:'URURKA HORUMARINTA DEGMADA',navhome:'Bogga Hore',navdept:'Waaxyaha',navabout:'Nagu Saabsan',login:'Gal Maamulka',logout:'Ka bax',eyebrow:'MIDNIMO • HORUMAR • ISKAASHI',heroTitle:'Horumar wadajir ah. Mustaqbal wanaagsan.',heroText:'Ku soo dhawoow nidaamka maamulka rasmiga ah ee Ururka Guul-Wadaag. Hal meel ka maamul xubnaha, mashaariicda, maaliyadda iyo adeegyada bulshada.',getStarted:'Bilow Maamulka ↗',explore:'Eeg Waaxyaha',overview:'Guudmarka Ururka',portal:'NIDAAM',members:'Xubnaha',projects:'Mashaariicda',finance:'Maaliyadda',reports:'Warbixinnada',secure:'Gelitaan ammaan ah',workspace:'QAYBAHA SHAQADA',deptTitle:'Waaxyaha Ururka',deptDesc:'Dooro waaxda aad masuulka ka tahay. Gelitaanka iyo awoodaha waxaa lagu saleeyaa jagadaada iyo ogolaanshaha laguu qoondeeyey.',mMembers:'Xubinnimada',mMembersDesc:'Xubnaha iyo arrimaha bulshada',mFinance:'Maaliyadda',mFinanceDesc:'Dakhliga, lacagaha iyo kharashaadka',mProjects:'Mashaariicda',mProjectsDesc:'Qorsheynta iyo fulinta mashaariicda',mEducation:'Waxbarashada',mEducationDesc:'Waxbarasho iyo horumarinta aqoonta',mHealth:'Caafimaadka',mHealthDesc:'Wacyigelinta iyo hawlaha caafimaadka',mEnvironment:'Nadaafadda & Deegaanka',mEnvironmentDesc:'Nadaafadda iyo ilaalinta deegaanka',mMedia:'Warbaahinta',mMediaDesc:'Wararka, ogeysiisyada iyo muuqaalada',mSecretariat:'Xoghaynta',mSecretariatDesc:'Shirarka, dukumentiyada iyo warbixinnada',value1:'Midnimo',value1d:'Bulsho isku duuban',value2:'Horumar',value2d:'Fursado iyo koboc waara',value3:'Iskaashi',value3d:'Wadajir wax loo qabto',footerSub:'Ururka Horumarinta Degmada Bali-Abane',rights:'Xuquuqdu way dhowran tahay.',loginTitle:'Ku gal akoonkaaga',loginSub:'Isticmaal email-ka iyo furaha sirta ah ee koontadaada Guul-Wadaag.',email:'Email',password:'Furaha sirta ah',signIn:'Soo gal'},
+ en:{brandtag:'DISTRICT DEVELOPMENT ORGANIZATION',navhome:'Home',navdept:'Departments',navabout:'About Us',login:'Admin Login',logout:'Sign out',eyebrow:'UNITY • DEVELOPMENT • COOPERATION',heroTitle:'Progress together. A better future.',heroText:'Welcome to the official Guul-Wadaag management system. Manage members, projects, finances and community services in one place.',getStarted:'Open Management ↗',explore:'Explore Departments',overview:'Organization Overview',portal:'PORTAL',members:'Members',projects:'Projects',finance:'Finance',reports:'Reports',secure:'Secure access',workspace:'WORKSPACE',deptTitle:'Organization Departments',deptDesc:'Choose your department. Access and permissions are based on your position and assigned authorization.',mMembers:'Membership',mMembersDesc:'Members and community affairs',mFinance:'Finance',mFinanceDesc:'Income, payments and expenses',mProjects:'Projects',mProjectsDesc:'Project planning and delivery',mEducation:'Education',mEducationDesc:'Education and knowledge development',mHealth:'Health',mHealthDesc:'Community awareness and health activities',mEnvironment:'Environment',mEnvironmentDesc:'Cleanliness and environmental protection',mMedia:'Media',mMediaDesc:'News, announcements and media',mSecretariat:'Secretariat',mSecretariatDesc:'Meetings, documents and reports',value1:'Unity',value1d:'A connected community',value2:'Development',value2d:'Opportunity and lasting growth',value3:'Cooperation',value3d:'Achieving more together',footerSub:'Bali-Abane District Development Organization',rights:'All rights reserved.',loginTitle:'Sign in to your account',loginSub:'Use your Guul-Wadaag account email and password.',email:'Email address',password:'Password',signIn:'Sign in'}
+ };
+ const applyPublicLanguage=code=>{const language=code==='en'?'en':'so';document.documentElement.lang=language;document.querySelectorAll('[data-i18n]').forEach(el=>{const value=publicText[language][el.dataset.i18n];if(value)el.textContent=value});const t=byId('langToggle');if(t)t.textContent=(language==='so'?'Somali':'English')+' ▾';byId('langMenu')?.querySelectorAll('[data-language]').forEach(x=>x.setAttribute('aria-checked',x.dataset.language===language?'true':'false'))};
+ window.addEventListener('gw-language',e=>applyPublicLanguage(e.detail));
  byId('openLogin')?.addEventListener('click',open);
  byId('heroLogin')?.addEventListener('click',open);
  byId('closeLogin')?.addEventListener('click',close);
  byId('loginModal')?.addEventListener('click',e=>{if(e.target===byId('loginModal'))close()});
  byId('langToggle')?.addEventListener('click',()=>{const menu=byId('langMenu');if(!menu)return;menu.classList.toggle('open');byId('langToggle').setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false')});
- byId('langMenu')?.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{byId('langToggle').textContent=(b.dataset.language==='so'?'Somali':'English')+' ▾';byId('langMenu').classList.remove('open');byId('langToggle').setAttribute('aria-expanded','false');window.dispatchEvent(new CustomEvent('gw-language',{detail:b.dataset.language}));}));
+ byId('langMenu')?.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{byId('langMenu').classList.remove('open');byId('langToggle').setAttribute('aria-expanded','false');window.dispatchEvent(new CustomEvent('gw-language',{detail:b.dataset.language}));}));
+ byId('loginForm')?.addEventListener('submit',e=>{if(byId('loginForm').dataset.authReady!=='true'){e.preventDefault();byId('message').textContent='Nidaamka gelitaanka weli ma xirmayo. Hubi internet-ka, kadib bogga dib u fur.';}});
  document.addEventListener('click',e=>{const menu=byId('langMenu'),toggle=byId('langToggle');if(menu&&toggle&&!menu.contains(e.target)&&!toggle.contains(e.target)){menu.classList.remove('open');toggle.setAttribute('aria-expanded','false')}});
 })();
 </script>
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+let createClient;
+try { ({ createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')); }
+catch (cdnError) {
+ try { ({ createClient } = await import('https://esm.sh/@supabase/supabase-js@2')); }
+ catch (fallbackError) {
+  const msg=document.getElementById('message');
+  if(msg) msg.textContent='Maktabadda gelitaanka lama soo dejin. Hubi internet-ka oo dib u fur bogga.';
+  throw fallbackError;
+ }
+}
 const SUPABASE_URL='https://jspiridxlyuccfwczdiu.supabase.co';
 const SUPABASE_KEY='sb_publishable_z1eolUrgWHKe2N5N-R4taA_cAMlgRxd';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -180,7 +196,7 @@ function refreshAdminLanguage(){
  $('dashboardCards').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openAdminSection(b.dataset.card,menu,isChair)));
  if(activeSection==='users' && isChair)loadUserManager();
 }
-function translate(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(dict[lang][k])el.textContent=dict[lang][k]});$('langToggle').textContent=lang==='so'?'EN':'SO';refreshAdminLanguage();if(activeProfile&&$('section-content').classList.contains('active')){if(activeSection==='finance')loadFinanceModule('income');else if(activeSection==='members')loadMembersModule();else if(recordConfigs[activeSection])loadRecordsModule(activeSection);}}
+function translate(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(dict[lang][k])el.textContent=dict[lang][k]});$('langToggle').textContent=(lang==='so'?'Somali':'English')+' ▾';refreshAdminLanguage();if(activeProfile&&$('section-content').classList.contains('active')){if(activeSection==='finance')loadFinanceModule('income');else if(activeSection==='members')loadMembersModule();else if(recordConfigs[activeSection])loadRecordsModule(activeSection);}}
 // Language menu click handling is owned by the fallback script above to prevent double toggles.
 window.addEventListener('gw-language',e=>{lang=e.detail==='en'?'en':'so';$('langMenu')?.querySelectorAll('[data-language]').forEach(x=>x.setAttribute('aria-checked',x.dataset.language===lang?'true':'false'));$('langMenu')?.classList.remove('open');$('langToggle').textContent=(lang==='so'?'Somali':'English')+' ▾';translate()});
 function openModal(module=null){wantedModule=module;$('message').textContent='';$('loginModal').classList.add('open')}
@@ -188,8 +204,11 @@ function closeModal(){$('loginModal').classList.remove('open')}
 $('openLogin').onclick=()=>openModal();$('heroLogin').onclick=()=>openModal();$('closeLogin').onclick=closeModal;
 $('loginModal').addEventListener('click',e=>{if(e.target===$('loginModal'))closeModal()});
 document.querySelectorAll('[data-module]').forEach(b=>b.addEventListener('click',async()=>{const {data:{session}}=await supabase.auth.getSession();if(!session){openModal(b.dataset.module);return}if(activeProfile){$('publicContent').style.display='none';$('management').style.display='block';const isChair=activeProfile.role==='chairperson';const menu=isChair?chairMenu:departmentModules.filter(m=>m.name===assignedDepartment);openAdminSection(departmentModules.find(m=>m.name===b.dataset.module)?.key||'dashboard',menu,isChair)}}));
+$('loginForm').dataset.authReady='true';
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('submitLogin');btn.disabled=true;btn.textContent=lang==='so'?'Waa la sugayaa...':'Signing in...';$('message').textContent='';
- const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ let data,error;
+ try { ({data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value})); }
+ catch(loginException) { btn.disabled=false;btn.textContent=dict[lang].signIn;$('message').textContent='Khalad xiriir: '+(loginException?.message||'Fadlan isku day mar kale.');return; }
  btn.disabled=false;btn.textContent=dict[lang].signIn;
  if(error){$('message').textContent=dict[lang].loginError;return}
  const {data:profile,error:perr}=await supabase.from('profiles').select('user_id,full_name,role,is_active,position_id').eq('user_id',data.user.id).maybeSingle();
@@ -395,21 +414,6 @@ async function loadFinanceModule(tab='income'){
   panel.querySelector('#reportYear').onchange=draw;draw();
  }
 }
-async function loadMembersModule(){
- const host=$('sectionBody');host.innerHTML='<p style="font-size:12px;color:#718078">'+(lang==='so'?'Xubnaha ayaa la soo rarayaa...':'Loading members...')+'</p>';
- const [{data:members,error},{data:income,error:incomeError}]=await Promise.all([
-  supabase.from('gw_members').select('*').order('full_name').limit(2000),
-  supabase.from('gw_finance_income').select('member_name,amount,currency,payment_date')
- ]);
- if(error||incomeError){host.innerHTML='<div class="admin-note">Jadwalka xubnaha ama lacag-bixintu weli diyaar ma aha. Ku ordi SQL migration-ka laguu soo diyaariyey Supabase SQL Editor. '+safeText(error?.message||incomeError?.message||'')+'</div>';return;}
- const rows=members||[],payments=income||[];
- host.innerHTML=`<div class="admin-card"><h4>${lang==='so'?'Diiwaangeli xubin cusub':'Register a new member'}</h4><form id="memberForm" class="data-form"><label>${lang==='so'?'Magaca buuxa':'Full name'}<input name="full_name" required></label><label>${lang==='so'?'Telefoon':'Phone'}<input name="phone"></label><label>${lang==='so'?'Nooca/Jagada xubinta':'Member type/position'}<input name="member_type"></label><div class="wide form-actions"><button class="admin-action" type="submit">${lang==='so'?'Diiwaangeli':'Register'}</button><span id="memberMsg"></span></div></form></div><h4 style="margin-top:16px">${lang==='so'?'Xubnihii hore iyo kuwa cusub':'Previous and new members'} (${rows.length})</h4><input id="memberSearch" placeholder="${lang==='so'?'Raadi magac ama telefoon':'Search name or phone'}" style="width:100%;padding:10px;border:1px solid #d7e1d9;border-radius:9px"><div id="memberRows"></div>`;
- const draw=(q='')=>{const filtered=rows.filter(x=>(x.full_name+' '+(x.phone||'')+' '+(x.member_type||'')).toLowerCase().includes(q.toLowerCase()));host.querySelector('#memberRows').innerHTML='<div class="data-table-wrap"><table class="data-table"><thead><tr><th>'+(lang==='so'?'Magaca':'Name')+'</th><th>'+(lang==='so'?'Telefoon':'Phone')+'</th><th>'+(lang==='so'?'Nooca':'Type')+'</th><th>'+(lang==='so'?'Lacagihii hore (SLSH)':'Previous payments (SLSH)')+'</th><th>'+(lang==='so'?'Diiwaangelin':'Registered')+'</th></tr></thead><tbody>'+filtered.map(x=>{const ps=payments.filter(p=>String(p.member_name||'').trim().toLowerCase()===String(x.full_name||'').trim().toLowerCase());const paid=ps.filter(p=>p.currency==='SLSH').reduce((a,p)=>a+Number(p.amount||0),0);return `<tr><td>${safeText(x.full_name)}</td><td>${safeText(x.phone)}</td><td>${safeText(x.member_type)}</td><td>${moneyFmt(paid,'SLSH')}</td><td>${safeText(String(x.created_at||'').slice(0,10))}</td></tr>`}).join('')+'</tbody></table></div>';};
- draw();host.querySelector('#memberSearch').oninput=e=>draw(e.target.value);
- host.querySelector('#memberForm').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,v=Object.fromEntries(new FormData(f).entries());const msg=host.querySelector('#memberMsg');const {error}=await supabase.from('gw_members').insert(v);if(error){msg.textContent=error.message;msg.style.color='#a43f36';return}msg.textContent=lang==='so'?'Xubinta waa la diiwaangeliyey.':'Member registered.';msg.style.color='#16734d';loadMembersModule();};
-}
-
-
 const recordConfigs={
  projects:{title:'Mashaariicda',type:'project',fields:[['title','Magaca mashruuca','Project name','text',1],['category','Qaybta','Category','text'],['description','Faahfaahin','Description','textarea'],['budget','Miisaaniyadda','Budget','number'],['currency','Lacagta','Currency','select',['SLSH','USD']],['start_date','Taariikhda bilowga','Start date','date'],['end_date','Taariikhda dhammaadka','End date','date'],['responsible','Masuulka','Responsible','text'],['status','Xaaladda','Status','select',['Qorshe','Socda','Dhammaystiran','Hakaday']]]},
  education:{title:'Waxbarashada',type:'education',fields:[['title','Hawlta/barnaamijka','Activity/program','text',1],['beneficiary','Arday/ka faa’iideyste','Student/beneficiary','text'],['institution','Dugsi/xarun','School/institution','text'],['activity_date','Taariikhda','Date','date'],['participants','Tirada ka qaybgalayaasha','Participants','number'],['budget','Miisaaniyadda','Budget','number'],['currency','Lacagta','Currency','select',['SLSH','USD']],['details','Faahfaahin','Details','textarea'],['status','Xaaladda','Status','select',['Qorshe','Socda','Dhammaystiran','Hakaday']]]},
